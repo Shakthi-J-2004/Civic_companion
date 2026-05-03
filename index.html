@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Civic AI | Your Personal Election Companion</title>
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css" />
+    <link rel="stylesheet" href="/style.css" />
+  </head>
+  <body>
+    <!-- App Container -->
+    <div id="app" class="app-container">
+      
+      <!-- Top Navigation -->
+      <header class="top-nav glass-panel">
+        <div class="logo">
+          <i class="fa-solid fa-vote-yea"></i>
+          <span>Civic AI</span>
+        </div>
+        <div class="user-profile">
+          <div class="avatar">SJ</div>
+        </div>
+      </header>
+
+      <!-- Main Scrollable Content -->
+      <main class="main-content">
+        <!-- Hero: Greetings & Readiness -->
+        <section class="hero-section">
+          <h1>Hello, <span class="name-highlight">Shakthi</span></h1>
+          <p class="subtitle">Your voter readiness journey</p>
+          
+          <div class="readiness-card glass-panel interactive-card">
+            <div class="readiness-info">
+              <h2>Voting Readiness Score</h2>
+              <p>You're almost there! Let's get you to 100%.</p>
+            </div>
+            <div class="progress-ring-container">
+              <svg class="progress-ring" width="80" height="80">
+                <circle class="progress-ring__circle-bg" stroke="rgba(255,255,255,0.1)" stroke-width="8" fill="transparent" r="32" cx="40" cy="40"/>
+                <circle class="progress-ring__circle" stroke="#FF7B54" stroke-width="8" stroke-dasharray="201" stroke-dashoffset="40.2" fill="transparent" r="32" cx="40" cy="40"/>
+              </svg>
+              <span class="score-text">80%</span>
+            </div>
+          </div>
+        </section>
+
+        <!-- Journey Tracker -->
+        <section class="journey-section">
+          <h3 class="section-title">Your Journey Timeline</h3>
+          <div class="timeline glass-panel">
+            <!-- Step 1 (Completed) -->
+            <div class="timeline-item completed">
+              <div class="timeline-marker"><i class="fa-solid fa-check"></i></div>
+              <div class="timeline-content">
+                <h4>Voter Registration</h4>
+                <p>Status: Verified</p>
+              </div>
+            </div>
+            <!-- Step 2 (Current) -->
+            <div class="timeline-item current">
+              <div class="timeline-marker"></div>
+              <div class="timeline-content">
+                <h4>Know Your Booth</h4>
+                <p>Action Required: Find your polling station.</p>
+                <button class="action-btn" id="findBoothBtn">Find My Booth <i class="fa-solid fa-arrow-right"></i></button>
+              </div>
+            </div>
+            <!-- Step 3 (Locked) -->
+            <div class="timeline-item locked">
+              <div class="timeline-marker"><i class="fa-solid fa-lock"></i></div>
+              <div class="timeline-content">
+                <h4>Election Day</h4>
+                <p>Drops on Nov 5th</p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- Quick Actions -->
+        <section class="quick-actions-section">
+          <h3 class="section-title">Quick Actions</h3>
+          <div class="actions-grid">
+            <div class="action-card glass-panel interactive-card">
+              <i class="fa-solid fa-id-card"></i>
+              <span>Required Docs</span>
+            </div>
+            <div class="action-card glass-panel interactive-card">
+              <i class="fa-solid fa-users-viewfinder"></i>
+              <span>View Candidates</span>
+            </div>
+            <div class="action-card glass-panel interactive-card">
+              <i class="fa-solid fa-vr-cardboard"></i>
+              <span>Booth Sim (Beta)</span>
+            </div>
+          </div>
+        </section>
+        
+        <!-- Info Cards Carousel Mock -->
+        <section class="info-section">
+          <div class="info-banner glass-panel" style="background: linear-gradient(135deg, rgba(84, 153, 255, 0.2), rgba(6, 44, 98, 0.4)); border-left: 4px solid #5499FF;">
+            <i class="fa-solid fa-shield-halved"></i>
+            <div>
+              <h4>Misinformation Sentinel</h4>
+              <p>Paste a link or rumor below to fact-check it against official databases.</p>
+            </div>
+          </div>
+        </section>
+
+      </main>
+
+      <!-- Chat Interface overlay -->
+      <div id="chatInterface" class="chat-interface-wrapper closed">
+        <div class="chat-glass-panel">
+          <div class="chat-header">
+            <div class="chat-agent-info">
+              <div class="agent-avatar"><i class="fa-solid fa-robot"></i></div>
+              <div>
+                <h4>Civic Assistant</h4>
+                <p class="status">Online & Ready</p>
+              </div>
+            </div>
+            <button class="close-chat-btn" id="closeChatBtn"><i class="fa-solid fa-chevron-down"></i></button>
+          </div>
+          
+          <div class="chat-body" id="chatBody">
+            <div class="message ai-message">
+              <div class="bubble">Hi Shakthi! 👋 I'm your Civic Assistant. I see you're 80% ready for the upcoming election. Let's find your polling booth next.</div>
+            </div>
+          </div>
+          
+          <div class="chat-suggestions">
+            <button class="suggestion-chip">Where is my booth?</button>
+            <button class="suggestion-chip">What docs do I need?</button>
+            <button class="suggestion-chip">Am I eligible?</button>
+          </div>
+
+          <div class="chat-input-area">
+            <textarea id="chatInput" placeholder="Ask anything about voting..."></textarea>
+            <button class="mic-btn"><i class="fa-solid fa-microphone"></i></button>
+            <button class="send-btn" id="sendBtn"><i class="fa-solid fa-paper-plane"></i></button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Floating Action Button for Chat -->
+      <button class="chat-fab" id="chatFab">
+        <i class="fa-solid fa-message"></i>
+        <div class="fab-pulse"></div>
+      </button>
+
+    </div>
+    
+    <script type="module" src="/main.js"></script>
+  </body>
+</html>

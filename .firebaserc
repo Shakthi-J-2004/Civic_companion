@@ -1,0 +1,13 @@
+{
+  "projects": {},
+  "targets": {
+    "wired-standard-470903-g0": {
+      "hosting": {
+        "ai-powered-civic-companion": [
+          "wired-standard-470903-g0"
+        ]
+      }
+    }
+  },
+  "etags": {}
+}
